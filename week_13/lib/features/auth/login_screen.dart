@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'invalid_credentials_exception.dart';
+import 'widgets/email_field.dart';
+import 'widgets/password_field.dart';
 import 'auth_model.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,7 +18,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
-  bool _hidePassword = true;
 
   @override
   void dispose() {
@@ -57,52 +58,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   const Icon(Icons.lock_outline, size: 64),
                   const SizedBox(height: 24),
-                  TextFormField(
-                    controller: _email,
-                    enabled: !_busy,
-                    keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
-                    textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      prefixIcon: Icon(Icons.email),
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (v) {
-                      final s = v?.trim() ?? '';
-                      if (s.isEmpty) return 'Enter your email';
-                      if (!s.contains('@') || !s.contains('.')) {
-                        return 'That does not look like an email';
-                      }
-                      return null;
-                    },
-                  ),
+                  EmailField(controller: _email, enabled: !_busy),
                   const SizedBox(height: 16),
-                  TextFormField(
+                  PasswordField(
                     controller: _password,
                     enabled: !_busy,
-                    obscureText: _hidePassword,
-                    autofillHints: const [AutofillHints.password],
-                    textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) => _submit(),
-                    decoration: InputDecoration(
-                      labelText: 'Password',
-                      helperText: 'At least 8 characters',
-                      prefixIcon: const Icon(Icons.password),
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        tooltip: _hidePassword ? 'Show' : 'Hide',
-                        icon: Icon(
-                          _hidePassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                        ),
-                        onPressed: () =>
-                            setState(() => _hidePassword = !_hidePassword),
-                      ),
-                    ),
-                    validator: (v) =>
-                        (v ?? '').length < 8 ? 'At least 8 characters' : null,
+                    onSubmitted: _submit,
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
