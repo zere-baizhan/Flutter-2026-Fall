@@ -36,4 +36,27 @@ void main() {
       expect(repo.getById(1), throwsA(isA<NoConnectionException>()));
     });
   });
+
+  test('lat as a number → BadResponseException, not a crash', () {
+    const body = '''
+[{"id": 1, "name": "Leanne Graham", "username": "Bret",
+  "email": "Sincere@april.biz", "phone": "1-770", "website": null,
+  "address": {"street": "Kulas Light", "suite": "Apt. 556",
+    "city": "Gwenborough", "zipcode": "92998",
+    "geo": {"lat": -37.3159, "lng": "81.1496"}},
+  "company": {"name": "Romaguera-Crona", "catchPhrase": "x"}}]
+''';
+    final repo = _repo((_) async => http.Response(body, 200));
+
+    expect(
+      repo.getAll(),
+      throwsA(
+        isA<BadResponseException>().having(
+          (e) => e.detail,
+          'detail',
+          startsWith('users:'),
+        ),
+      ),
+    );
+  });
 }
