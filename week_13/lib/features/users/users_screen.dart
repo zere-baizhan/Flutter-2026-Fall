@@ -12,6 +12,7 @@ import 'widgets/message_view.dart';
 import 'widgets/offline_view.dart';
 import 'widgets/server_error_view.dart';
 import 'widgets/generic_error_view.dart';
+import 'widgets/loading_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -133,12 +134,4 @@ class UserList extends StatelessWidget {
       },
     );
   }
-}
-
-class LoadingView extends StatelessWidget {
-  const LoadingView({super.key});
-
-  @override
-  Widget build(BuildContext context) =>
-      const Center(child: CircularProgressIndicator());
 }
