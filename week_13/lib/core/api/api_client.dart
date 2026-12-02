@@ -24,7 +24,6 @@ class ApiClient {
 
   static const _timeout = Duration(seconds: 10);
 
-  
   Future<Map<String, String>> _headers() async => {
     'Accept': 'application/json',
     if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',

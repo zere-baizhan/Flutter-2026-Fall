@@ -20,6 +20,7 @@ Future<void> main() async {
   const store = SecureStore();
   final api = ApiClient(Client(), store);
   final UserRepository repo = HttpUserRepository(api, UsersCache());
+  // Demo mode (no network): import 'features/users/fake_user_repository.dart';
   // final UserRepository repo = FakeUserRepository();
 
   final prefs = SharedPreferencesAsync();

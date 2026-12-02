@@ -20,13 +20,12 @@ class SettingsModel extends ChangeNotifier {
   bool get dark => _dark;
   String? get city => _city;
 
-
   String? get avatarPath => _avatarPath;
 
   Future<void> setDark(bool v) async {
     _dark = v;
-    notifyListeners(); 
-    await _prefs.setBool('darkMode', v); 
+    notifyListeners();
+    await _prefs.setBool('darkMode', v);
   }
 
   Future<void> setCity(String? c) async {
@@ -38,6 +37,7 @@ class SettingsModel extends ChangeNotifier {
       await _prefs.setString('cityFilter', c);
     }
   }
+
   Future<void> setAvatar(String fullPath, String fileName) async {
     _avatarPath = fullPath;
     notifyListeners();

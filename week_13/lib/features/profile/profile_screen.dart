@@ -53,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         maxWidth: 1024,
         imageQuality: 85,
       );
-      if (picked == null) return; 
+      if (picked == null) return;
       if (!mounted) return;
 
       final dir = await getApplicationDocumentsDirectory();
