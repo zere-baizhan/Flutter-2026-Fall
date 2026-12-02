@@ -11,6 +11,7 @@ import 'users_model.dart';
 import 'widgets/message_view.dart';
 import 'widgets/offline_view.dart';
 import 'widgets/server_error_view.dart';
+import 'widgets/generic_error_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -140,15 +141,4 @@ class LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const Center(child: CircularProgressIndicator());
-}
-
-class GenericError extends StatelessWidget {
-  const GenericError({super.key});
-
-  @override
-  Widget build(BuildContext context) => const MessageView(
-    icon: Icons.bug_report,
-    title: 'Something went wrong',
-    message: 'We could not read the server\'s answer. This is a bug.',
-  );
 }
