@@ -5,7 +5,6 @@ import 'package:path_provider/path_provider.dart';
 
 import 'user.dart';
 
-
 class UsersCache {
   static const _fileName = 'users.json';
 
