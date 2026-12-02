@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/api/api_exception.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'users_model.dart';
-import 'widgets/message_view.dart';
-import 'widgets/offline_view.dart';
-import 'widgets/server_error_view.dart';
-import 'widgets/generic_error_view.dart';
+import 'widgets/empty_view.dart';
 import 'widgets/loading_view.dart';
 import 'widgets/stale_banner.dart';
 import 'widgets/user_list.dart';
+import 'widgets/users_error_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -58,23 +55,17 @@ class _UsersBody extends StatelessWidget {
         ? m.items
         : m.items.where((u) => u.address.city == city).toList();
 
-    return switch (m.error) {
-      null => Column(
-        children: [
-          if (m.fromCache) StaleBanner(loading: m.loading, onRetry: m.load),
-          Expanded(
-            child: RefreshIndicator(onRefresh: m.load, child: UserList(shown)),
-          ),
-        ],
-      ),
-      NoConnectionException() => Offline(onRetry: m.load),
-      NotFoundException() || UnauthorizedException() => const MessageView(
-        icon: Icons.block,
-        title: 'Not available',
-        message: 'The server refused this request.',
-      ),
-      ServerException(:final status) => ServerError(status, onRetry: m.load),
-      BadResponseException() => const GenericError(),
-    };
+    final error = m.error;
+    if (error != null) return UsersErrorView(error, onRetry: m.load);
+    if (shown.isEmpty) return EmptyView(city: city);
+
+    return Column(
+      children: [
+        if (m.fromCache) StaleBanner(loading: m.loading, onRetry: m.load),
+        Expanded(
+          child: RefreshIndicator(onRefresh: m.load, child: UserList(shown)),
+        ),
+      ],
+    );
   }
 }
