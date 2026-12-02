@@ -5,8 +5,6 @@ import '../../core/api/api_exception.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
-import 'user.dart';
-import 'user_detail_screen.dart';
 import 'users_model.dart';
 import 'widgets/message_view.dart';
 import 'widgets/offline_view.dart';
@@ -14,6 +12,7 @@ import 'widgets/server_error_view.dart';
 import 'widgets/generic_error_view.dart';
 import 'widgets/loading_view.dart';
 import 'widgets/stale_banner.dart';
+import 'widgets/user_list.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -77,31 +76,5 @@ class _UsersBody extends StatelessWidget {
       ServerException(:final status) => ServerError(status, onRetry: m.load),
       BadResponseException() => const GenericError(),
     };
-  }
-}
-
-class UserList extends StatelessWidget {
-  const UserList(this.users, {super.key});
-
-  final List<User> users;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.separated(
-      physics: const AlwaysScrollableScrollPhysics(),
-      itemCount: users.length,
-      separatorBuilder: (context, index) => const Divider(height: 1),
-      itemBuilder: (context, i) {
-        final u = users[i];
-        return ListTile(
-          leading: CircleAvatar(child: Text(u.name.isEmpty ? '?' : u.name[0])),
-          title: Text(u.name),
-          subtitle: Text('${u.email} · ${u.address.city}'),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => UserDetailScreen(user: u)),
-          ),
-        );
-      },
-    );
   }
 }
