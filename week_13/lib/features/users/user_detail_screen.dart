@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/storage/secure_store.dart';
 import 'user.dart';
+import 'widgets/address_section.dart';
 
 class UserDetailScreen extends StatelessWidget {
   const UserDetailScreen({super.key, required this.user});
@@ -43,7 +44,6 @@ class UserDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final a = user.address;
     final website = user.website;
     return Scaffold(
       appBar: AppBar(title: Text(user.name)),
@@ -78,15 +78,7 @@ class UserDetailScreen extends StatelessWidget {
                 : () => _open(context, Uri.parse('https://$website')),
           ),
           const Divider(),
-          ListTile(
-            leading: const Icon(Icons.home),
-            title: Text('${a.street}, ${a.suite}'),
-            subtitle: Text('${a.city} ${a.zipcode}'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.place),
-            title: Text('${a.geo.lat}, ${a.geo.lng}'),
-          ),
+          AddressSection(user.address),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.business),
