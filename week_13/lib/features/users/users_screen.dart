@@ -13,6 +13,7 @@ import 'widgets/offline_view.dart';
 import 'widgets/server_error_view.dart';
 import 'widgets/generic_error_view.dart';
 import 'widgets/loading_view.dart';
+import 'widgets/stale_banner.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -76,37 +77,6 @@ class _UsersBody extends StatelessWidget {
       ServerException(:final status) => ServerError(status, onRetry: m.load),
       BadResponseException() => const GenericError(),
     };
-  }
-}
-
-class StaleBanner extends StatelessWidget {
-  const StaleBanner({super.key, required this.loading, required this.onRetry});
-
-  final bool loading;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return MaterialBanner(
-      backgroundColor: colors.tertiaryContainer,
-      leading: Icon(Icons.cloud_off, color: colors.onTertiaryContainer),
-      content: Text(
-        'Saved data · no connection',
-        style: TextStyle(color: colors.onTertiaryContainer),
-      ),
-      actions: [
-        TextButton(
-          onPressed: loading ? null : onRetry,
-          child: loading
-              ? const SizedBox.square(
-                  dimension: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Text('Retry'),
-        ),
-      ],
-    );
   }
 }
 
