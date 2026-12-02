@@ -1,17 +1,44 @@
-# week_13
+# week_13 — Practice 13: Where Things Go
 
-A new Flutter project.
+The users app from Practices 11–12, reorganised:
 
-## Getting Started
+- `lib/core/` — `ApiClient`, the sealed `ApiException` hierarchy, `SecureStore`
+- `lib/features/<name>/` — users, auth, settings, profile; widgets in `widgets/`
+- `UserRepository` is an `abstract interface class` with `HttpUserRepository`
+  (real) and `FakeUserRepository` (demo mode and tests)
+- `main.dart` is the only composition root
+- `test/` mirrors `lib/`; `tool/check_layers.sh` enforces the layer rule
 
-This project is a starting point for a Flutter application.
+Run the tests (no network, no emulator needed):
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter test
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Quality checklist
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+$ flutter analyze
+Analyzing week_13...
+No issues found!
+
+$ dart format .
+Formatted 38 files (0 changed).
+
+$ flutter test
++0: loading test/features/users/user_test.dart
++0: test/features/users/users_model_test.dart: UsersModel.load items from the repository
++1: test/features/users/users_model_test.dart: UsersModel.load NoConnection sets error
++2: test/features/users/user_test.dart: User.fromJson parses the real JSON of user 1
++3: test/features/users/user_test.dart: User.fromJson id as a String throws TypeError
++4: test/features/users/user_test.dart: Geo with lat as a number throws TypeError (the planted bug)
++5: test/features/users/user_repository_test.dart: HttpUserRepository status → exception 404 → NotFoundException
++6: test/features/users/user_repository_test.dart: HttpUserRepository status → exception 500 → ServerException
++7: test/features/users/user_repository_test.dart: HttpUserRepository status → exception SocketException → NoConnectionException
++8: test/features/users/user_repository_test.dart: lat as a number → BadResponseException, not a crash
++9: test/features/users/users_screen_test.dart: shows the offline view and Retry
++10: All tests passed!
+
+$ ./tool/check_layers.sh
+(nothing printed — layers are clean)
+```
