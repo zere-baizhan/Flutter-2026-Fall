@@ -4,12 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsModel extends ChangeNotifier {
   SettingsModel(
     this._prefs, {
-    required bool dark,
-    String? city,
-    String? avatarPath,
-  }) : _dark = dark,
-       _city = city,
-       _avatarPath = avatarPath;
+    required this._dark,
+    this._city,
+    this._avatarPath,
+  });
 
   final SharedPreferencesAsync _prefs;
 
