@@ -10,7 +10,6 @@ import 'package:week_13/features/users/users_cache.dart';
 
 import '../../fakes/fake_secure_store.dart';
 
-/// A repository whose "server" is the [handler] we pass in.
 HttpUserRepository _repo(MockClientHandler handler) => HttpUserRepository(
   ApiClient(MockClient(handler), FakeSecureStore()),
   UsersCache(),
