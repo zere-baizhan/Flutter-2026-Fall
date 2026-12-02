@@ -5,6 +5,7 @@ import '../auth/auth_model.dart';
 import '../profile/profile_screen.dart';
 import '../users/users_model.dart';
 import 'settings_model.dart';
+import 'widgets/city_filter.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -29,25 +30,10 @@ class SettingsScreen extends StatelessWidget {
             value: settings.dark,
             onChanged: (v) => context.read<SettingsModel>().setDark(v),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: DropdownButtonFormField<String?>(
-              initialValue: saved,
-              decoration: const InputDecoration(
-                labelText: 'Show users from',
-                prefixIcon: Icon(Icons.location_city),
-                border: OutlineInputBorder(),
-              ),
-              items: [
-                const DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text('All cities'),
-                ),
-                for (final c in cities)
-                  DropdownMenuItem<String?>(value: c, child: Text(c)),
-              ],
-              onChanged: (c) => context.read<SettingsModel>().setCity(c),
-            ),
+          CityFilter(
+            cities: cities,
+            selected: saved,
+            onChanged: (c) => context.read<SettingsModel>().setCity(c),
           ),
           const Divider(),
           ListTile(
