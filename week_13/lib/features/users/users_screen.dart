@@ -9,6 +9,7 @@ import 'user.dart';
 import 'user_detail_screen.dart';
 import 'users_model.dart';
 import 'widgets/message_view.dart';
+import 'widgets/offline_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -138,20 +139,6 @@ class LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const Center(child: CircularProgressIndicator());
-}
-
-class Offline extends StatelessWidget {
-  const Offline({super.key, required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) => MessageView(
-    icon: Icons.wifi_off,
-    title: 'No connection',
-    message: 'Check your internet and try again.',
-    onRetry: onRetry,
-  );
 }
 
 class ServerError extends StatelessWidget {
