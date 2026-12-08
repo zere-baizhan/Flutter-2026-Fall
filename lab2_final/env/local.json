@@ -1,0 +1,6 @@
+{
+  "DRUGS_HOST": "api.fda.gov",
+  "TASKS_HOST": "example.mockapi.io",
+  "AUTH_HOST": "dummyjson.com",
+  "ENV": "local"
+}
