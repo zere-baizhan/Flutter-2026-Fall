@@ -46,3 +46,8 @@ Adaptive (≥ 600 px via `LayoutBuilder`): **My round** and **Drug search** beco
 ## Risks
 1. **openFDA returns 404 for a search with no matches, is rate-limited without a key, or is slow on the exam network:** in the drugs repository, 404 on search becomes an empty list (tested), and only 404 on detail means "gone". `USE_FAKES=true` uses a deterministic `FakeDrugRepository`, and the file cache covers the real build offline.
 2. **MockAPI free tier limits, or the project gets reset:** the same schema lives in a local Mockoon file, `docs/mockoon.json`, and the base URL is switched via `--dart-define`.
+
+## Changes
+- **Local mock server:** `tool/mock_server.dart` (Dart only) instead of `docs/mockoon.json`.
+- **Offline catalogue:** the file keeps the last 100 drugs seen, not only the last search, so a saved dose can show its warnings offline.
+- **Welcome screen** is a screen of its own, before login.

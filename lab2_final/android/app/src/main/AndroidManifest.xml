@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds need this; only the debug manifest declares it for you. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="lab2_final"
+        android:label="Ward Round"
+        android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

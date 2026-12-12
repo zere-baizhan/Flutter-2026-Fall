@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets and per-build artefacts never go into git
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+releases/

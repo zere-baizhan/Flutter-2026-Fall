@@ -1,4 +1,4 @@
-package com.example.lab2_final
+package kz.zere.wardround
 
 import io.flutter.embedding.android.FlutterActivity
 

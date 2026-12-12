@@ -13,6 +13,11 @@ class ServerException extends ApiException {
   final int status;
 }
 
+class BadRequestException extends ApiException {
+  //400
+  const BadRequestException();
+}
+
 class NotFoundException extends ApiException {
   //404
   const NotFoundException();

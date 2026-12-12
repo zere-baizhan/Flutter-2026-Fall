@@ -12,29 +12,32 @@ import 'api_exception.dart';
 export 'package:http/http.dart' show Client;
 
 class ApiClient {
-  /// One client for all three hosts: each repository builds its own Uri
-  /// from the host in [Env].
-  ApiClient(this._client, this._store);
+  /// One client for all three hosts: each repository builds its own Uri.
+  /// The token goes to [tokenHost] only — openFDA and the task backend
+  /// have no business seeing it.
+  ApiClient(this._client, this._store, {required this.tokenHost});
 
   final http.Client _client;
   final SecureStore _store;
+  final String tokenHost;
 
   static const _timeout = Duration(seconds: 10);
 
-  Future<Map<String, String>> _headers() async => {
+  Future<Map<String, String>> _headers(Uri uri) async => {
     'Accept': 'application/json',
-    if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',
+    if (uri.host == tokenHost)
+      if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',
   };
 
   Future<http.Response> get(Uri uri) async {
-    final headers = await _headers();
+    final headers = await _headers(uri);
     final r = await _send(() => _client.get(uri, headers: headers));
     _check(r);
     return r;
   }
 
   Future<http.Response> post(Uri uri, Map<String, dynamic> body) async {
-    final headers = await _headers();
+    final headers = await _headers(uri);
     final r = await _send(
       () => _client.post(
         uri,
@@ -47,7 +50,7 @@ class ApiClient {
   }
 
   Future<http.Response> put(Uri uri, Map<String, dynamic> body) async {
-    final headers = await _headers();
+    final headers = await _headers(uri);
     final r = await _send(
       () => _client.put(
         uri,
@@ -60,7 +63,7 @@ class ApiClient {
   }
 
   Future<http.Response> delete(Uri uri) async {
-    final headers = await _headers();
+    final headers = await _headers(uri);
     final r = await _send(() => _client.delete(uri, headers: headers));
     _check(r);
     return r;
@@ -83,11 +86,15 @@ class ApiClient {
       throw const NoConnectionException();
     } on TimeoutException {
       throw const NoConnectionException();
+    } on http.ClientException {
+      // the connection broke half-way (or, on the web, never opened)
+      throw const NoConnectionException();
     }
   }
 
   void _check(http.Response r) {
     final s = r.statusCode;
+    if (s == 400) throw const BadRequestException();
     if (s == 401) throw const UnauthorizedException();
     if (s == 404) throw const NotFoundException();
     if (s >= 500) throw ServerException(s);

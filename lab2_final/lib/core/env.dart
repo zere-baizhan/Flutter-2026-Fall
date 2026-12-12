@@ -1,3 +1,4 @@
+/// The only file that knows the --dart-define variable names.
 abstract final class Env {
   /// Catalogue: openFDA drug labels.
   static const drugsHost = String.fromEnvironment(
@@ -11,6 +12,12 @@ abstract final class Env {
     defaultValue: 'example.mockapi.io',
   );
 
+  /// `http` only for the local mock server (tool/mock_server.dart).
+  static const tasksScheme = String.fromEnvironment(
+    'TASKS_SCHEME',
+    defaultValue: 'https',
+  );
+
   /// Auth: DummyJSON.
   static const authHost = String.fromEnvironment(
     'AUTH_HOST',
@@ -18,5 +25,9 @@ abstract final class Env {
   );
 
   static const useFakes = bool.fromEnvironment('USE_FAKES');
+
+  /// With USE_FAKES: which error the fakes throw (offline, 401, 404, 503, bad).
+  static const fakeError = String.fromEnvironment('FAKE_ERROR');
+
   static const name = String.fromEnvironment('ENV', defaultValue: 'local');
 }

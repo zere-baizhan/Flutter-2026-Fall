@@ -5,8 +5,8 @@ import 'drug_repository.dart';
 class FakeDrugRepository implements DrugRepository {
   FakeDrugRepository({
     this.fail,
-    this.delay=Duration.zero,
-    this.pageSize=drugPageSize,
+    this.delay = Duration.zero,
+    this.pageSize = drugPageSize,
   });
 
   final ApiException? fail;
@@ -79,25 +79,35 @@ class FakeDrugRepository implements DrugRepository {
     }),
   ];
 
-  Future<void>_wait() async{
-    if(delay>Duration.zero) await Future<void>.delayed(delay);
-    if(fail case final e?) throw e;
+  Future<void> _wait() async {
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    if (fail case final e?) throw e;
   }
 
   @override
-  Future<DrugPage> search(String query, {int skip=0}) async{
+  Future<DrugPage> search(String query, {int skip = 0}) async {
     await _wait();
-    final q=query.trim().toLowerCase();
-    final matches=drugs.where((d)=>d.brandName.toLowerCase().contains(q)|| d.genericName.toLowerCase().contains(q),).toList();
-    return(items:matches.skip(skip).take(pageSize).toList(),
-    total: matches.length,
-    fromCache:false,);
+    final q = query.trim().toLowerCase();
+    final matches = drugs
+        .where(
+          (d) =>
+              d.brandName.toLowerCase().contains(q) ||
+              d.genericName.toLowerCase().contains(q),
+        )
+        .toList();
+    return (
+      items: matches.skip(skip).take(pageSize).toList(),
+      total: matches.length,
+      fromCache: false,
+    );
   }
 
   @override
-  Future<Drug> getById(String id) async{
+  Future<Drug> getById(String id) async {
     await _wait();
-    return drugs.firstWhere((d)=>d.id==id,
-    orElse: ()=>throw const NotFoundException(),);
+    return drugs.firstWhere(
+      (d) => d.id == id,
+      orElse: () => throw const NotFoundException(),
+    );
   }
 }
